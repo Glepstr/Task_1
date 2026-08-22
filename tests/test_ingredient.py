@@ -9,31 +9,54 @@ class TestIngredient:
         (IngredientType.SAUCE, "sour cream", 200),
         (IngredientType.FILLING, "cutlet", 100),
         (IngredientType.FILLING, "dinosaur", 200),
-        (IngredientType.SAUCE, "", 0.0),  # Пустое имя
-        (IngredientType.FILLING, "test", 150.50)  # Дробная цена
+        (IngredientType.SAUCE, "", 0.0),
+        (IngredientType.FILLING, "test", 150.50)
     ])
-    def test_ingredient_creation(self, type_, name, price):
-        """Тест создания ингредиента с параметризацией"""
+    def test_ingredient_get_type_returns_correct_type(self, type_, name, price):
+        """Тест метода get_type() - должен возвращать тип ингредиента"""
         ingredient = Ingredient(type_, name, price)
-        assert ingredient.get_type() == type_
-        assert ingredient.get_name() == name
-        assert ingredient.get_price() == price
+        result = ingredient.get_type()
+        assert result == type_
     
-    def test_ingredient_str_representation(self):
-        """Тест строкового представления"""
-        ingredient = Ingredient(IngredientType.SAUCE, "hot sauce", 100)
-        expected = "Ingredient(type=sauce, name=hot sauce, price=100)"
-        assert str(ingredient) == expected
-    
-    def test_ingredient_type_enum(self):
-        """Тест перечисления типов ингредиентов"""
-        assert IngredientType.SAUCE.value == "sauce"
-        assert IngredientType.FILLING.value == "filling"
-    
-    @pytest.mark.parametrize("type_, expected_value", [
-        (IngredientType.SAUCE, "sauce"),
-        (IngredientType.FILLING, "filling")
+    @pytest.mark.parametrize("type_, name, price", [
+        (IngredientType.SAUCE, "hot sauce", 100),
+        (IngredientType.SAUCE, "sour cream", 200),
+        (IngredientType.FILLING, "cutlet", 100),
+        (IngredientType.FILLING, "dinosaur", 200),
+        (IngredientType.SAUCE, "", 0.0),
+        (IngredientType.FILLING, "test", 150.50)
     ])
-    def test_ingredient_type_values(self, type_, expected_value):
-        """Тест значений перечисления с параметризацией"""
-        assert type_.value == expected_value
+    def test_ingredient_get_name_returns_correct_name(self, type_, name, price):
+        """Тест метода get_name() - должен возвращать название ингредиента"""
+        ingredient = Ingredient(type_, name, price)
+        result = ingredient.get_name()
+        assert result == name
+    
+    @pytest.mark.parametrize("type_, name, price", [
+        (IngredientType.SAUCE, "hot sauce", 100),
+        (IngredientType.SAUCE, "sour cream", 200),
+        (IngredientType.FILLING, "cutlet", 100),
+        (IngredientType.FILLING, "dinosaur", 200),
+        (IngredientType.SAUCE, "", 0.0),
+        (IngredientType.FILLING, "test", 150.50)
+    ])
+    def test_ingredient_get_price_returns_correct_price(self, type_, name, price):
+        """Тест метода get_price() - должен возвращать цену ингредиента"""
+        ingredient = Ingredient(type_, name, price)
+        result = ingredient.get_price()
+        assert result == price
+    
+    def test_ingredient_str_returns_correct_representation(self):
+        """Тест метода __str__() - должен возвращать строковое представление"""
+        ingredient = Ingredient(IngredientType.SAUCE, "hot sauce", 100)
+        result = str(ingredient)
+        expected = "Ingredient(type=sauce, name=hot sauce, price=100)"
+        assert result == expected
+    
+    def test_ingredient_type_sauce_has_correct_value(self):
+        """Тест значения перечисления SAUCE"""
+        assert IngredientType.SAUCE.value == "sauce"
+    
+    def test_ingredient_type_filling_has_correct_value(self):
+        """Тест значения перечисления FILLING"""
+        assert IngredientType.FILLING.value == "filling"
